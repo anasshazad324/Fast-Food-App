@@ -1,0 +1,105 @@
+/* Banner Wrapper */
+.subscribe-banner {
+position: relative;
+min-height: 380px;
+color: #fff;
+overflow: hidden;
+display: flex;
+align-items: center;
+}
+
+
+/* Background slider using pure CSS */
+.subscribe-banner::before {
+content: "";
+position: absolute;
+inset: 0;
+background-size: cover;
+background-position: center;
+animation: bgSlide 18s infinite ease-in-out;
+z-index: 0;
+}
+
+
+/* Dark overlay */
+.subscribe-banner::after {
+content: "";
+position: absolute;
+inset: 0;
+background: rgba(0, 0, 0, 0.6);
+z-index: 1;
+}
+
+
+/* Content */
+.subscribe-content {
+position: relative;
+z-index: 2;
+animation: fadeUp 1.2s ease forwards;
+}
+
+
+/* Heading underline */
+.title-underline {
+width: 90px;
+height: 4px;
+background: #ffc107; /* warning */
+margin: 12px auto 20px;
+border-radius: 10px;
+}
+
+
+/* Input animation */
+.subscribe-form input {
+transition: all 0.3s ease;
+}
+.subscribe-form input:focus {
+box-shadow: 0 0 0 0.2rem rgba(255,193,7,.4);
+}
+
+
+/* Animations */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(25px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+
+@keyframes bgSlide {
+0% { background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349'); }
+33% { background-image: url('https://images.unsplash.com/photo-1551782450-a2132b4ba21d'); }
+66% { background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38'); }
+100% { background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349'); }
+}
+
+/* ==================== */
+
+.deal-card{
+  border-radius:18px;
+  overflow:hidden;
+  transition:all .35s ease;
+  animation:fadeUp .8s ease both;
+}
+.deal-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 18px 35px rgba(0,0,0,.12);
+}
+.card-img-top{
+  height:160px;
+  object-fit:cover;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.form{
+  width: 400px;
+  height: 500px;
+  border: 1px solid black;
+  padding: 8px;
+  margin: 8px;
+  
+
+}
+

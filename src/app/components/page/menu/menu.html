@@ -1,0 +1,60 @@
+<app-header></app-header>
+<!-- ============================ -->
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&h=600&fit=crop" class="d-block w-100"
+        alt="...">
+    </div>
+  </div>
+</div>
+<!-- ============================ -->
+<div class="search-container container">
+  <div class="search-data m-4">
+    <input type="text" class="form-control p-3" [(ngModel)]="searchText" id="exampleFormControlInput1"
+      placeholder="Search any products">
+  </div>
+</div>
+<!-- ============================ -->
+<section class="py-5 bg-light">
+  <div class="container-fluid px-4">
+
+    <!-- Heading -->
+    <div class="text-center mb-4">
+      <h2 class="fw-bold"> 🌙🔥 MIDNIGHTS DEALS</h2>
+      <div class="mx-auto" style="width:120px;height:4px;background:#ffc107;border-radius:10px;"></div>
+    </div>
+
+    <!-- Deals Row -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 justify-content-center">
+
+      <div class="col-6 col-md-4 col-lg-2 d-flex" *ngFor="let product of filteredDeals">
+
+        <div class="card h-100 border-0 shadow-sm deal-card d-flex flex-column w-100">
+
+          <img src="{{product.image}}" class="card-img-top" alt="Deal">
+
+          <div class="card-body text-center d-flex flex-column justify-content-between">
+            <div>
+              <h6 class="fw-semibold">{{product.title}}</h6>
+              <p class="cards-desc">{{product.description}}</p>
+              <div class="fw-bold text-danger mb-2">Rs. {{product.price}}</div>
+            </div>
+
+            <button class="btn btn-warning w-100 mt-auto">
+              <i class="bi bi-whatsapp"></i> Order Now
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+</section>
+
+
+<app-footer></app-footer>
