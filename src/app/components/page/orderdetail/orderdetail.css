@@ -1,0 +1,40 @@
+/* /* img {
+  max-height: 260px;
+  object-fit: cover;
+}
+
+.card {
+  border-radius: 15px;
+}
+
+button {
+  border-radius: 8px;
+} */
+/* img {
+  max-height: 150px;
+  object-fit: cover;
+}
+
+.card {
+  border-radius: 15px;
+}
+
+button {
+  border-radius: 8px;
+}
+  */
+
+/* Banner image */
+.banner-img {
+  max-height: 260px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Order Now image */
+.order-now-img {
+  max-height: 600px;
+  object-fit: contain;
+  /* text wali image hai is liye contain */
+}

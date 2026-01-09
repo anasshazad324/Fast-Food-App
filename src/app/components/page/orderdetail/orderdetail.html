@@ -1,5 +1,97 @@
 <app-header></app-header>
 
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="/images/order-detail-banner.jpg" class="d-block w-100" alt="...">
+    </div>
+  </div>
+</div>
+<br>
+
+<!-- Order Now Section -->
+<div class="order-now text-center mb-4">
+  <img src="/images/order-detail-cards-kyuper.jpeg" class="img-fluid order-now-img" alt="Order Now" />
+</div>
+
+
+<div class="container my-5">
+  <div class="row g-4">
+
+    <!-- LEFT: Food Cards -->
+    <div class="col-lg-8">
+      <div class="row g-3">
+        <div class="col-12" *ngFor="let product of products; let i = index">
+          <div class="card shadow-sm border-0 p-3">
+            <div class="row g-3 align-items-center">
+              <!-- Image -->
+              <div class="col-md-4">
+                <img [src]="product.image" class="img-fluid rounded" alt="{{product.name}}" />
+              </div>
+
+              <!-- Details -->
+              <div class="col-md-8">
+                <h4 class="fw-bold">{{ product.name }}</h4>
+                <p class="text-muted">{{ product.description }}</p>
+                <h5 class="text-danger fw-bold">Rs {{ product.price }}</h5>
+
+                <!-- Quantity -->
+                <div class="d-flex align-items-center mt-2">
+                  <button class="btn btn-outline-secondary" (click)="decrease(i)">-</button>
+                  <span class="mx-3 fw-bold">{{ product.quantity }}</span>
+                  <button class="btn btn-outline-secondary" (click)="increase(i)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extras -->
+      <div class="card shadow-sm border-0 p-3 mt-4">
+        <h5 class="fw-bold mb-2">Add Extras</h5>
+        <div class="form-check" *ngFor="let extra of extras">
+          <input class="form-check-input" type="checkbox" [(ngModel)]="extra.selected" />
+          <label class="form-check-label">{{ extra.name }} (+Rs {{ extra.price }})</label>
+        </div>
+      </div>
+
+      <!-- Customer Details -->
+      <div class="card shadow-sm border-0 p-3 mt-4">
+        <h5 class="fw-bold mb-3">Customer Details</h5>
+        <input class="form-control mb-2" name="name" placeholder="Full Name" [(ngModel)]="customer.name" />
+        <input class="form-control mb-2" name="phone" placeholder="Phone Number" [(ngModel)]="customer.phone" />
+        <textarea class="form-control" name="address" placeholder="Delivery Address"
+          [(ngModel)]="customer.address"></textarea>
+
+        <!-- Submit Button -->
+        <button class="btn btn-warning w-100 mt-3" (click)="submitOrder()">Submit Order</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Order Summary -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 p-3 sticky-top">
+        <h5 class="fw-bold mb-3">Order Summary</h5>
+
+        <div *ngFor="let product of products">
+          <p *ngIf="product.quantity > 0">
+            {{ product.name }} x {{ product.quantity }}
+            <span class="float-end">Rs {{ product.price * product.quantity }}</span>
+          </p>
+        </div>
+
+        <p *ngIf="extrasTotal > 0">Extras: <span class="float-end">Rs {{ extrasTotal }}</span></p>
+        <hr />
+        <h5 class="fw-bold">Total: <span class="float-end text-danger">Rs {{ total }}</span></h5>
+
+        <!-- Single Place Order Button -->
+        <button class="btn btn-danger w-100 mt-3" (click)="placeOrder()">Place Order</button>
+      </div>
+    </div>
+
+  </div>
+</div>
 
 
 
